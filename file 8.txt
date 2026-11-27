@@ -1,0 +1,135 @@
+mysql> -- =====================================================
+mysql> -- MODULE 8: SALES CALCULATIONS
+mysql> -- =====================================================
+mysql>
+mysql> USE shopping_management;
+Database changed
+mysql>
+mysql> -- 1. COUNT TOTAL PRODUCTS
+mysql> SELECT COUNT(*) AS total_products
+    -> FROM products;
++----------------+
+| total_products |
++----------------+
+|             14 |
++----------------+
+1 row in set (0.01 sec)
+
+mysql>
+mysql> -- 2. COUNT TOTAL CUSTOMERS
+mysql> SELECT COUNT(*) AS total_customers
+    -> FROM customers;
++-----------------+
+| total_customers |
++-----------------+
+|              14 |
++-----------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 3. COUNT TOTAL SALES RECORDS
+mysql> SELECT COUNT(*) AS total_sales
+    -> FROM sales;
++-------------+
+| total_sales |
++-------------+
+|          11 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 4. CALCULATE TOTAL REVENUE
+mysql> SELECT SUM(total_amount) AS total_revenue
+    -> FROM sales;
++---------------+
+| total_revenue |
++---------------+
+|     121450.00 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 5. CALCULATE AVERAGE PRODUCT PRICE
+mysql> SELECT ROUND(AVG(price), 2) AS average_product_price
+    -> FROM products;
++-----------------------+
+| average_product_price |
++-----------------------+
+|               9577.14 |
++-----------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 6. FIND THE MOST EXPENSIVE PRODUCT
+mysql> SELECT product_name, price
+    -> FROM products
+    -> ORDER BY price DESC
+    -> LIMIT 1;
++--------------+----------+
+| product_name | price    |
++--------------+----------+
+| Laptop       | 49500.00 |
++--------------+----------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 7. FIND THE CHEAPEST PRODUCT
+mysql> SELECT product_name, price
+    -> FROM products
+    -> ORDER BY price ASC
+    -> LIMIT 1;
++--------------+--------+
+| product_name | price  |
++--------------+--------+
+| Notebook     | 100.00 |
++--------------+--------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 8. FIND THE HIGHEST SALES TRANSACTION
+mysql> SELECT MAX(total_amount) AS highest_transaction
+    -> FROM sales;
++---------------------+
+| highest_transaction |
++---------------------+
+|            45000.00 |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 9. FIND THE LOWEST SALES TRANSACTION
+mysql> SELECT MIN(total_amount) AS lowest_transaction
+    -> FROM sales;
++--------------------+
+| lowest_transaction |
++--------------------+
+|             800.00 |
++--------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 10. CALCULATE TOTAL QUANTITY SOLD
+mysql> SELECT SUM(quantity) AS total_quantity_sold
+    -> FROM sales;
++---------------------+
+| total_quantity_sold |
++---------------------+
+|                  39 |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 11. CALCULATE AVERAGE TRANSACTION VALUE
+mysql> SELECT ROUND(AVG(total_amount), 2)
+    -> AS average_transaction_value
+    -> FROM sales;
++---------------------------+
+| average_transaction_value |
++---------------------------+
+|                  11040.91 |
++---------------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- END OF MODULE 8
+mysql>

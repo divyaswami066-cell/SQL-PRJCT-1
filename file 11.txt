@@ -1,0 +1,204 @@
+mysql> -- =====================================================
+mysql> -- MODULE 11: SQL CHALLENGE QUESTIONS
+mysql> -- =====================================================
+mysql>
+mysql> USE shopping_management;
+Database changed
+mysql>
+mysql> -- 1. FIND PRODUCTS PRICED ABOVE THE AVERAGE PRICE
+mysql> SELECT product_name, price
+    -> FROM products
+    -> WHERE price > (SELECT AVG(price) FROM products);
++--------------+----------+
+| product_name | price    |
++--------------+----------+
+| Smartphone   | 27500.00 |
+| Laptop       | 49500.00 |
+| Sofa         | 30000.00 |
++--------------+----------+
+3 rows in set (0.01 sec)
+
+mysql>
+mysql> -- 2. FIND CUSTOMERS WHO HAVE MADE PURCHASES
+mysql> SELECT DISTINCT customers.customer_id,
+    ->        customers.customer_name
+    -> FROM customers
+    -> INNER JOIN sales
+    -> ON customers.customer_id = sales.customer_id;
++-------------+---------------+
+| customer_id | customer_name |
++-------------+---------------+
+|           1 | Ananya        |
+|           2 | Rahul         |
+|           3 | Priya         |
+|           4 | Aman          |
+|           5 | Sneha         |
+|           6 | Karan         |
+|           7 | Divya         |
+|           8 | Arjun         |
+|           9 | Meena         |
+|          10 | Rohan         |
+|          11 | Asha          |
++-------------+---------------+
+11 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 3. FIND CUSTOMERS WHO HAVE NOT MADE PURCHASES
+mysql> SELECT customers.customer_id,
+    ->        customers.customer_name
+    -> FROM customers
+    -> LEFT JOIN sales
+    -> ON customers.customer_id = sales.customer_id
+    -> WHERE sales.sale_id IS NULL;
++-------------+---------------+
+| customer_id | customer_name |
++-------------+---------------+
+|          12 | Vikram        |
+|          13 | Pooja         |
+|          14 | Sanjay        |
++-------------+---------------+
+3 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 4. FIND PRODUCTS THAT HAVE NEVER BEEN SOLD
+mysql> SELECT products.product_id,
+    ->        products.product_name
+    -> FROM products
+    -> LEFT JOIN sales
+    -> ON products.product_id = sales.product_id
+    -> WHERE sales.sale_id IS NULL;
++------------+--------------+
+| product_id | product_name |
++------------+--------------+
+|          7 | Study Table  |
+|          8 | Bookshelf    |
+|         11 | Sofa         |
+|         14 | T-Shirt      |
++------------+--------------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 5. FIND CUSTOMERS WITH TOTAL SPENDING ABOVE 10000
+mysql> SELECT customers.customer_name,
+    ->        SUM(sales.total_amount) AS total_spending
+    -> FROM customers
+    -> INNER JOIN sales
+    -> ON customers.customer_id = sales.customer_id
+    -> GROUP BY customers.customer_id, customers.customer_name
+    -> HAVING SUM(sales.total_amount) > 10000;
++---------------+----------------+
+| customer_name | total_spending |
++---------------+----------------+
+| Aman          |       25000.00 |
+| Sneha         |       45000.00 |
+| Arjun         |       13000.00 |
+| Asha          |       25000.00 |
++---------------+----------------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 6. COUNT PRODUCTS IN EACH CATEGORY
+mysql> SELECT category,
+    ->        COUNT(*) AS product_count
+    -> FROM products
+    -> GROUP BY category
+    -> ORDER BY product_count DESC;
++-------------+---------------+
+| category    | product_count |
++-------------+---------------+
+| Electronics |             5 |
+| Furniture   |             4 |
+| Stationery  |             2 |
+| Accessories |             2 |
+| Clothing    |             1 |
++-------------+---------------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 7. FIND THE MOST USED PAYMENT MODE
+mysql> SELECT payment_mode,
+    ->        COUNT(*) AS transaction_count
+    -> FROM sales
+    -> GROUP BY payment_mode
+    -> ORDER BY transaction_count DESC
+    -> LIMIT 1;
++--------------+-------------------+
+| payment_mode | transaction_count |
++--------------+-------------------+
+| UPI          |                 4 |
++--------------+-------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 8. FIND DAILY SALES TOTALS
+mysql> SELECT sale_date,
+    ->        SUM(total_amount) AS daily_revenue
+    -> FROM sales
+    -> GROUP BY sale_date
+    -> ORDER BY sale_date;
++------------+---------------+
+| sale_date  | daily_revenue |
++------------+---------------+
+| 2026-02-01 |       1500.00 |
+| 2026-02-02 |       2400.00 |
+| 2026-02-03 |       2500.00 |
+| 2026-02-04 |      25000.00 |
+| 2026-02-05 |      45000.00 |
+| 2026-02-06 |       2000.00 |
+| 2026-02-07 |       1250.00 |
+| 2026-02-08 |      13000.00 |
+| 2026-02-09 |        800.00 |
+| 2026-02-10 |       3000.00 |
+| 2026-03-01 |      25000.00 |
++------------+---------------+
+11 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 9. FIND PRODUCTS WITH LOW STOCK
+mysql> SELECT product_name, stock_quantity
+    -> FROM products
+    -> WHERE stock_quantity < 10
+    -> ORDER BY stock_quantity ASC;
++--------------+----------------+
+| product_name | stock_quantity |
++--------------+----------------+
+| Sofa         |              4 |
+| Study Table  |              5 |
+| Laptop       |              6 |
+| Headphones   |              7 |
+| Bookshelf    |              9 |
++--------------+----------------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 10. COUNT SALES TRANSACTIONS PER CUSTOMER
+mysql> SELECT customers.customer_name,
+    ->        COUNT(sales.sale_id) AS number_of_purchases
+    -> FROM customers
+    -> LEFT JOIN sales
+    -> ON customers.customer_id = sales.customer_id
+    -> GROUP BY customers.customer_id, customers.customer_name
+    -> ORDER BY number_of_purchases DESC;
++---------------+---------------------+
+| customer_name | number_of_purchases |
++---------------+---------------------+
+| Ananya        |                   1 |
+| Rahul         |                   1 |
+| Priya         |                   1 |
+| Aman          |                   1 |
+| Sneha         |                   1 |
+| Karan         |                   1 |
+| Divya         |                   1 |
+| Arjun         |                   1 |
+| Meena         |                   1 |
+| Rohan         |                   1 |
+| Asha          |                   1 |
+| Vikram        |                   0 |
+| Pooja         |                   0 |
+| Sanjay        |                   0 |
++---------------+---------------------+
+14 rows in set (0.00 sec)
+
+mysql>
+mysql> -- END OF MODULE 11
+mysql>

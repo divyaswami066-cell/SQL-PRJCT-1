@@ -1,0 +1,142 @@
+mysql> -- =====================================================
+mysql> -- MODULE 4: ADVANCED SEARCHING
+mysql> -- =====================================================
+mysql>
+mysql> USE shopping_management;
+Database changed
+mysql>
+mysql> -- 1. FIND PRODUCTS WHOSE NAMES START WITH S
+mysql> SELECT * FROM products
+    -> WHERE product_name LIKE 'S%';
++------------+--------------+-------------+----------+----------------+---------------------+--------------+
+| product_id | product_name | category    | price    | stock_quantity | supplier            | created_date |
++------------+--------------+-------------+----------+----------------+---------------------+--------------+
+|          1 | Smartphone   | Electronics | 25000.00 |              8 | Tech World          | 2026-01-01   |
+|          7 | Study Table  | Furniture   |  8500.00 |              5 | Home Tech Furniture | 2026-01-07   |
+|         11 | Sofa         | Furniture   | 30000.00 |              4 | Comfort Furnishings | 2026-01-11   |
+|         12 | School Bag   | Accessories |   800.00 |             20 | Bag World           | 2026-01-12   |
++------------+--------------+-------------+----------+----------------+---------------------+--------------+
+4 rows in set (0.02 sec)
+
+mysql>
+mysql> -- 2. FIND PRODUCTS WHOSE NAMES END WITH e
+mysql> SELECT * FROM products
+    -> WHERE product_name LIKE '%e';
++------------+---------------+-------------+----------+----------------+---------------------+--------------+
+| product_id | product_name  | category    | price    | stock_quantity | supplier            | created_date |
++------------+---------------+-------------+----------+----------------+---------------------+--------------+
+|          1 | Smartphone    | Electronics | 25000.00 |              8 | Tech World          | 2026-01-01   |
+|          2 | Mouse         | Electronics |   500.00 |             25 | Tech Supply         | 2026-01-02   |
+|          7 | Study Table   | Furniture   |  8500.00 |              5 | Home Tech Furniture | 2026-01-07   |
+|         13 | Laptop Sleeve | Accessories |  1500.00 |             11 | Tech Accessories    | 2026-01-13   |
+|         15 | Phone Case    | Accessories |   400.00 |              0 | Tech Accessories    | 2026-01-15   |
++------------+---------------+-------------+----------+----------------+---------------------+--------------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 3. FIND PRODUCTS CONTAINING THE WORD Phone
+mysql> SELECT * FROM products
+    -> WHERE product_name LIKE '%Phone%';
++------------+--------------+-------------+----------+----------------+------------------+--------------+
+| product_id | product_name | category    | price    | stock_quantity | supplier         | created_date |
++------------+--------------+-------------+----------+----------------+------------------+--------------+
+|          1 | Smartphone   | Electronics | 25000.00 |              8 | Tech World       | 2026-01-01   |
+|          5 | Headphones   | Electronics |  2500.00 |              7 | Sound Tech       | 2026-01-05   |
+|         15 | Phone Case   | Accessories |   400.00 |              0 | Tech Accessories | 2026-01-15   |
++------------+--------------+-------------+----------+----------------+------------------+--------------+
+3 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 4. FIND CUSTOMERS WHOSE NAMES START WITH A
+mysql> SELECT * FROM customers
+    -> WHERE customer_name LIKE 'A%';
++-------------+---------------+--------------------+-----------+------+-------------------+
+| customer_id | customer_name | email              | city      | age  | registration_date |
++-------------+---------------+--------------------+-----------+------+-------------------+
+|           1 | Ananya        | ananya@example.com | Bangalore |   22 | 2026-01-01        |
+|           4 | Aman          | aman@example.com   | Mumbai    |   21 | 2026-01-04        |
+|           8 | Arjun         | arjun@example.com  | Chennai   |   27 | 2026-01-08        |
+|          11 | Asha          | asha@example.com   | Bangalore |   26 | 2026-01-11        |
++-------------+---------------+--------------------+-----------+------+-------------------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 5. FIND CUSTOMERS FROM BANGALORE, CHENNAI OR MYSORE
+mysql> SELECT * FROM customers
+    -> WHERE city IN ('Bangalore', 'Chennai', 'Mysore');
++-------------+---------------+--------------------+-----------+------+-------------------+
+| customer_id | customer_name | email              | city      | age  | registration_date |
++-------------+---------------+--------------------+-----------+------+-------------------+
+|           1 | Ananya        | ananya@example.com | Bangalore |   22 | 2026-01-01        |
+|           2 | Rahul         | rahul@example.com  | Mysore    |   25 | 2026-01-02        |
+|           3 | Priya         | priya@example.com  | Chennai   |   28 | 2026-01-03        |
+|           5 | Sneha         | sneha@example.com  | Bangalore |   24 | 2026-01-05        |
+|           6 | Karan         | karan@example.com  | Mysore    |   30 | 2026-01-06        |
+|           8 | Arjun         | arjun@example.com  | Chennai   |   27 | 2026-01-08        |
+|          11 | Asha          | asha@example.com   | Bangalore |   26 | 2026-01-11        |
+|          12 | Vikram        | vikram@example.com | Mysore    |   29 | 2026-01-12        |
+|          13 | Pooja         | pooja@example.com  | Chennai   |   22 | 2026-01-13        |
+|          15 | Neha          | neha@example.com   | Bangalore |   24 | 2026-01-15        |
++-------------+---------------+--------------------+-----------+------+-------------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 6. FIND PRODUCTS PRICED BETWEEN 1000 AND 10000
+mysql> SELECT * FROM products
+    -> WHERE price BETWEEN 1000 AND 10000;
++------------+---------------+-------------+---------+----------------+---------------------+--------------+
+| product_id | product_name  | category    | price   | stock_quantity | supplier            | created_date |
++------------+---------------+-------------+---------+----------------+---------------------+--------------+
+|          3 | Keyboard      | Electronics | 1200.00 |             15 | Tech World          | 2026-01-03   |
+|          5 | Headphones    | Electronics | 2500.00 |              7 | Sound Tech          | 2026-01-05   |
+|          6 | Office Chair  | Furniture   | 6500.00 |             12 | Comfort Furnishings | 2026-01-06   |
+|          7 | Study Table   | Furniture   | 8500.00 |              5 | Home Tech Furniture | 2026-01-07   |
+|          8 | Bookshelf     | Furniture   | 4000.00 |              9 | Wood Works          | 2026-01-08   |
+|         13 | Laptop Sleeve | Accessories | 1500.00 |             11 | Tech Accessories    | 2026-01-13   |
++------------+---------------+-------------+---------+----------------+---------------------+--------------+
+6 rows in set (0.01 sec)
+
+mysql>
+mysql> -- 7. FIND CUSTOMERS AGED BETWEEN 20 AND 30
+mysql> SELECT * FROM customers
+    -> WHERE age BETWEEN 20 AND 30;
++-------------+---------------+--------------------+-----------+------+-------------------+
+| customer_id | customer_name | email              | city      | age  | registration_date |
++-------------+---------------+--------------------+-----------+------+-------------------+
+|           1 | Ananya        | ananya@example.com | Bangalore |   22 | 2026-01-01        |
+|           2 | Rahul         | rahul@example.com  | Mysore    |   25 | 2026-01-02        |
+|           3 | Priya         | priya@example.com  | Chennai   |   28 | 2026-01-03        |
+|           4 | Aman          | aman@example.com   | Mumbai    |   21 | 2026-01-04        |
+|           5 | Sneha         | sneha@example.com  | Bangalore |   24 | 2026-01-05        |
+|           6 | Karan         | karan@example.com  | Mysore    |   30 | 2026-01-06        |
+|           7 | Divya         | divya@example.com  | Hyderabad |   23 | 2026-01-07        |
+|           8 | Arjun         | arjun@example.com  | Chennai   |   27 | 2026-01-08        |
+|           9 | Meena         | meena@example.com  | Mumbai    |   20 | 2026-01-09        |
+|          11 | Asha          | asha@example.com   | Bangalore |   26 | 2026-01-11        |
+|          12 | Vikram        | vikram@example.com | Mysore    |   29 | 2026-01-12        |
+|          13 | Pooja         | pooja@example.com  | Chennai   |   22 | 2026-01-13        |
+|          15 | Neha          | neha@example.com   | Bangalore |   24 | 2026-01-15        |
++-------------+---------------+--------------------+-----------+------+-------------------+
+13 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 8. FIND PRODUCTS WHOSE SUPPLIER NAME CONTAINS Tech
+mysql> SELECT * FROM products
+    -> WHERE supplier LIKE '%Tech%';
++------------+---------------+-------------+----------+----------------+---------------------+--------------+
+| product_id | product_name  | category    | price    | stock_quantity | supplier            | created_date |
++------------+---------------+-------------+----------+----------------+---------------------+--------------+
+|          1 | Smartphone    | Electronics | 25000.00 |              8 | Tech World          | 2026-01-01   |
+|          2 | Mouse         | Electronics |   500.00 |             25 | Tech Supply         | 2026-01-02   |
+|          3 | Keyboard      | Electronics |  1200.00 |             15 | Tech World          | 2026-01-03   |
+|          4 | Laptop        | Electronics | 45000.00 |              6 | Digital Tech        | 2026-01-04   |
+|          5 | Headphones    | Electronics |  2500.00 |              7 | Sound Tech          | 2026-01-05   |
+|          7 | Study Table   | Furniture   |  8500.00 |              5 | Home Tech Furniture | 2026-01-07   |
+|         13 | Laptop Sleeve | Accessories |  1500.00 |             11 | Tech Accessories    | 2026-01-13   |
+|         15 | Phone Case    | Accessories |   400.00 |              0 | Tech Accessories    | 2026-01-15   |
++------------+---------------+-------------+----------+----------------+---------------------+--------------+
+8 rows in set (0.00 sec)
+
+mysql>
+mysql> -- END OF MODULE 4
+mysql>

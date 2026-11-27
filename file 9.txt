@@ -1,0 +1,224 @@
+mysql> -- =====================================================
+mysql> -- MODULE 9: SQL JOINS AND CUSTOMER-SALES REPORTS
+mysql> -- =====================================================
+mysql>
+mysql> USE shopping_management;
+Database changed
+mysql>
+mysql> -- 1. INNER JOIN: SALES WITH CUSTOMER DETAILS
+mysql> SELECT
+    ->     sales.sale_id,
+    ->     customers.customer_name,
+    ->     sales.total_amount,
+    ->     sales.sale_date
+    -> FROM sales
+    -> INNER JOIN customers
+    -> ON sales.customer_id = customers.customer_id;
++---------+---------------+--------------+------------+
+| sale_id | customer_name | total_amount | sale_date  |
++---------+---------------+--------------+------------+
+|      15 | Ananya        |      1500.00 | 2026-02-01 |
+|      16 | Rahul         |      2400.00 | 2026-02-02 |
+|      17 | Priya         |      2500.00 | 2026-02-03 |
+|      18 | Aman          |     25000.00 | 2026-02-04 |
+|      19 | Sneha         |     45000.00 | 2026-02-05 |
+|      20 | Karan         |      2000.00 | 2026-02-06 |
+|      21 | Divya         |      1250.00 | 2026-02-07 |
+|      22 | Arjun         |     13000.00 | 2026-02-08 |
+|      23 | Meena         |       800.00 | 2026-02-09 |
+|      24 | Rohan         |      3000.00 | 2026-02-10 |
+|      25 | Asha          |     25000.00 | 2026-03-01 |
++---------+---------------+--------------+------------+
+11 rows in set (0.01 sec)
+
+mysql>
+mysql> -- 2. INNER JOIN: SALES WITH PRODUCT DETAILS
+mysql> SELECT
+    ->     sales.sale_id,
+    ->     products.product_name,
+    ->     sales.quantity,
+    ->     sales.total_amount
+    -> FROM sales
+    -> INNER JOIN products
+    -> ON sales.product_id = products.product_id;
++---------+---------------+----------+--------------+
+| sale_id | product_name  | quantity | total_amount |
++---------+---------------+----------+--------------+
+|      15 | Mouse         |        3 |      1500.00 |
+|      16 | Keyboard      |        2 |      2400.00 |
+|      17 | Headphones    |        1 |      2500.00 |
+|      18 | Smartphone    |        1 |     25000.00 |
+|      19 | Laptop        |        1 |     45000.00 |
+|      20 | Notebook      |       20 |      2000.00 |
+|      21 | Pen Set       |        5 |      1250.00 |
+|      22 | Office Chair  |        2 |     13000.00 |
+|      23 | School Bag    |        1 |       800.00 |
+|      24 | Laptop Sleeve |        2 |      3000.00 |
+|      25 | Smartphone    |        1 |     25000.00 |
++---------+---------------+----------+--------------+
+11 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 3. JOIN ALL THREE TABLES
+mysql> SELECT
+    ->     sales.sale_id,
+    ->     customers.customer_name,
+    ->     products.product_name,
+    ->     sales.quantity,
+    ->     sales.total_amount,
+    ->     sales.payment_mode,
+    ->     sales.sale_date
+    -> FROM sales
+    -> INNER JOIN customers
+    -> ON sales.customer_id = customers.customer_id
+    -> INNER JOIN products
+    -> ON sales.product_id = products.product_id;
++---------+---------------+---------------+----------+--------------+--------------+------------+
+| sale_id | customer_name | product_name  | quantity | total_amount | payment_mode | sale_date  |
++---------+---------------+---------------+----------+--------------+--------------+------------+
+|      15 | Ananya        | Mouse         |        3 |      1500.00 | UPI          | 2026-02-01 |
+|      16 | Rahul         | Keyboard      |        2 |      2400.00 | Cash         | 2026-02-02 |
+|      17 | Priya         | Headphones    |        1 |      2500.00 | Card         | 2026-02-03 |
+|      18 | Aman          | Smartphone    |        1 |     25000.00 | UPI          | 2026-02-04 |
+|      19 | Sneha         | Laptop        |        1 |     45000.00 | Card         | 2026-02-05 |
+|      20 | Karan         | Notebook      |       20 |      2000.00 | Cash         | 2026-02-06 |
+|      21 | Divya         | Pen Set       |        5 |      1250.00 | UPI          | 2026-02-07 |
+|      22 | Arjun         | Office Chair  |        2 |     13000.00 | Card         | 2026-02-08 |
+|      23 | Meena         | School Bag    |        1 |       800.00 | Cash         | 2026-02-09 |
+|      24 | Rohan         | Laptop Sleeve |        2 |      3000.00 | UPI          | 2026-02-10 |
+|      25 | Asha          | Smartphone    |        1 |     25000.00 | Card         | 2026-03-01 |
++---------+---------------+---------------+----------+--------------+--------------+------------+
+11 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 4. FIND SALES ABOVE 5000 WITH CUSTOMER DETAILS
+mysql> SELECT
+    ->     customers.customer_name,
+    ->     sales.total_amount,
+    ->     sales.payment_mode
+    -> FROM customers
+    -> INNER JOIN sales
+    -> ON customers.customer_id = sales.customer_id
+    -> WHERE sales.total_amount > 5000;
++---------------+--------------+--------------+
+| customer_name | total_amount | payment_mode |
++---------------+--------------+--------------+
+| Aman          |     25000.00 | UPI          |
+| Sneha         |     45000.00 | Card         |
+| Arjun         |     13000.00 | Card         |
+| Asha          |     25000.00 | Card         |
++---------------+--------------+--------------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 5. DISPLAY EACH PRODUCT AND ITS SALES
+mysql> SELECT
+    ->     products.product_name,
+    ->     sales.quantity,
+    ->     sales.total_amount
+    -> FROM products
+    -> INNER JOIN sales
+    -> ON products.product_id = sales.product_id;
++---------------+----------+--------------+
+| product_name  | quantity | total_amount |
++---------------+----------+--------------+
+| Mouse         |        3 |      1500.00 |
+| Keyboard      |        2 |      2400.00 |
+| Headphones    |        1 |      2500.00 |
+| Smartphone    |        1 |     25000.00 |
+| Laptop        |        1 |     45000.00 |
+| Notebook      |       20 |      2000.00 |
+| Pen Set       |        5 |      1250.00 |
+| Office Chair  |        2 |     13000.00 |
+| School Bag    |        1 |       800.00 |
+| Laptop Sleeve |        2 |      3000.00 |
+| Smartphone    |        1 |     25000.00 |
++---------------+----------+--------------+
+11 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 6. DISPLAY CUSTOMERS AND THEIR PURCHASES
+mysql> SELECT
+    ->     customers.customer_name,
+    ->     products.product_name,
+    ->     sales.quantity,
+    ->     sales.total_amount
+    -> FROM sales
+    -> INNER JOIN customers
+    -> ON sales.customer_id = customers.customer_id
+    -> INNER JOIN products
+    -> ON sales.product_id = products.product_id
+    -> ORDER BY customers.customer_name ASC;
++---------------+---------------+----------+--------------+
+| customer_name | product_name  | quantity | total_amount |
++---------------+---------------+----------+--------------+
+| Aman          | Smartphone    |        1 |     25000.00 |
+| Ananya        | Mouse         |        3 |      1500.00 |
+| Arjun         | Office Chair  |        2 |     13000.00 |
+| Asha          | Smartphone    |        1 |     25000.00 |
+| Divya         | Pen Set       |        5 |      1250.00 |
+| Karan         | Notebook      |       20 |      2000.00 |
+| Meena         | School Bag    |        1 |       800.00 |
+| Priya         | Headphones    |        1 |      2500.00 |
+| Rahul         | Keyboard      |        2 |      2400.00 |
+| Rohan         | Laptop Sleeve |        2 |      3000.00 |
+| Sneha         | Laptop        |        1 |     45000.00 |
++---------------+---------------+----------+--------------+
+11 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 7. TOTAL SALES AMOUNT FOR EACH CUSTOMER
+mysql> SELECT
+    ->     customers.customer_name,
+    ->     SUM(sales.total_amount) AS customer_total_spending
+    -> FROM customers
+    -> INNER JOIN sales
+    -> ON customers.customer_id = sales.customer_id
+    -> GROUP BY customers.customer_id, customers.customer_name
+    -> ORDER BY customer_total_spending DESC;
++---------------+-------------------------+
+| customer_name | customer_total_spending |
++---------------+-------------------------+
+| Sneha         |                45000.00 |
+| Aman          |                25000.00 |
+| Asha          |                25000.00 |
+| Arjun         |                13000.00 |
+| Rohan         |                 3000.00 |
+| Priya         |                 2500.00 |
+| Rahul         |                 2400.00 |
+| Karan         |                 2000.00 |
+| Ananya        |                 1500.00 |
+| Divya         |                 1250.00 |
+| Meena         |                  800.00 |
++---------------+-------------------------+
+11 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 8. TOTAL QUANTITY SOLD FOR EACH PRODUCT
+mysql> SELECT
+    ->     products.product_name,
+    ->     SUM(sales.quantity) AS total_quantity_sold
+    -> FROM products
+    -> INNER JOIN sales
+    -> ON products.product_id = sales.product_id
+    -> GROUP BY products.product_id, products.product_name
+    -> ORDER BY total_quantity_sold DESC;
++---------------+---------------------+
+| product_name  | total_quantity_sold |
++---------------+---------------------+
+| Notebook      |                  20 |
+| Pen Set       |                   5 |
+| Mouse         |                   3 |
+| Keyboard      |                   2 |
+| Smartphone    |                   2 |
+| Office Chair  |                   2 |
+| Laptop Sleeve |                   2 |
+| Headphones    |                   1 |
+| Laptop        |                   1 |
+| School Bag    |                   1 |
++---------------+---------------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> -- END OF MODULE 9
+mysql>

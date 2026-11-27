@@ -1,0 +1,162 @@
+mysql> -- =====================================================
+mysql> -- MODULE 5: SORTING AND LIMITING
+mysql> -- =====================================================
+mysql>
+mysql> USE shopping_management;
+Database changed
+mysql>
+mysql> -- 1. DISPLAY PRODUCTS IN ASCENDING ORDER OF PRICE
+mysql> SELECT * FROM products
+    -> ORDER BY price ASC;
++------------+---------------+-------------+----------+----------------+---------------------+--------------+
+| product_id | product_name  | category    | price    | stock_quantity | supplier            | created_date |
++------------+---------------+-------------+----------+----------------+---------------------+--------------+
+|          9 | Notebook      | Stationery  |   100.00 |             50 | Paper House         | 2026-01-09   |
+|         10 | Pen Set       | Stationery  |   250.00 |             30 | Smart Stationery    | 2026-01-10   |
+|         15 | Phone Case    | Accessories |   400.00 |              0 | Tech Accessories    | 2026-01-15   |
+|          2 | Mouse         | Electronics |   500.00 |             25 | Tech Supply         | 2026-01-02   |
+|         14 | T-Shirt       | Clothing    |   700.00 |             18 | Fashion House       | 2026-01-14   |
+|         12 | School Bag    | Accessories |   800.00 |             20 | Bag World           | 2026-01-12   |
+|          3 | Keyboard      | Electronics |  1200.00 |             15 | Tech World          | 2026-01-03   |
+|         13 | Laptop Sleeve | Accessories |  1500.00 |             11 | Tech Accessories    | 2026-01-13   |
+|          5 | Headphones    | Electronics |  2500.00 |              7 | Sound Tech          | 2026-01-05   |
+|          8 | Bookshelf     | Furniture   |  4000.00 |              9 | Wood Works          | 2026-01-08   |
+|          6 | Office Chair  | Furniture   |  6500.00 |             12 | Comfort Furnishings | 2026-01-06   |
+|          7 | Study Table   | Furniture   |  8500.00 |              5 | Home Tech Furniture | 2026-01-07   |
+|          1 | Smartphone    | Electronics | 25000.00 |              8 | Tech World          | 2026-01-01   |
+|         11 | Sofa          | Furniture   | 30000.00 |              4 | Comfort Furnishings | 2026-01-11   |
+|          4 | Laptop        | Electronics | 45000.00 |              6 | Digital Tech        | 2026-01-04   |
++------------+---------------+-------------+----------+----------------+---------------------+--------------+
+15 rows in set (0.01 sec)
+
+mysql>
+mysql> -- 2. DISPLAY PRODUCTS IN DESCENDING ORDER OF PRICE
+mysql> SELECT * FROM products
+    -> ORDER BY price DESC;
++------------+---------------+-------------+----------+----------------+---------------------+--------------+
+| product_id | product_name  | category    | price    | stock_quantity | supplier            | created_date |
++------------+---------------+-------------+----------+----------------+---------------------+--------------+
+|          4 | Laptop        | Electronics | 45000.00 |              6 | Digital Tech        | 2026-01-04   |
+|         11 | Sofa          | Furniture   | 30000.00 |              4 | Comfort Furnishings | 2026-01-11   |
+|          1 | Smartphone    | Electronics | 25000.00 |              8 | Tech World          | 2026-01-01   |
+|          7 | Study Table   | Furniture   |  8500.00 |              5 | Home Tech Furniture | 2026-01-07   |
+|          6 | Office Chair  | Furniture   |  6500.00 |             12 | Comfort Furnishings | 2026-01-06   |
+|          8 | Bookshelf     | Furniture   |  4000.00 |              9 | Wood Works          | 2026-01-08   |
+|          5 | Headphones    | Electronics |  2500.00 |              7 | Sound Tech          | 2026-01-05   |
+|         13 | Laptop Sleeve | Accessories |  1500.00 |             11 | Tech Accessories    | 2026-01-13   |
+|          3 | Keyboard      | Electronics |  1200.00 |             15 | Tech World          | 2026-01-03   |
+|         12 | School Bag    | Accessories |   800.00 |             20 | Bag World           | 2026-01-12   |
+|         14 | T-Shirt       | Clothing    |   700.00 |             18 | Fashion House       | 2026-01-14   |
+|          2 | Mouse         | Electronics |   500.00 |             25 | Tech Supply         | 2026-01-02   |
+|         15 | Phone Case    | Accessories |   400.00 |              0 | Tech Accessories    | 2026-01-15   |
+|         10 | Pen Set       | Stationery  |   250.00 |             30 | Smart Stationery    | 2026-01-10   |
+|          9 | Notebook      | Stationery  |   100.00 |             50 | Paper House         | 2026-01-09   |
++------------+---------------+-------------+----------+----------------+---------------------+--------------+
+15 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 3. DISPLAY THE FIVE MOST EXPENSIVE PRODUCTS
+mysql> SELECT * FROM products
+    -> ORDER BY price DESC
+    -> LIMIT 5;
++------------+--------------+-------------+----------+----------------+---------------------+--------------+
+| product_id | product_name | category    | price    | stock_quantity | supplier            | created_date |
++------------+--------------+-------------+----------+----------------+---------------------+--------------+
+|          4 | Laptop       | Electronics | 45000.00 |              6 | Digital Tech        | 2026-01-04   |
+|         11 | Sofa         | Furniture   | 30000.00 |              4 | Comfort Furnishings | 2026-01-11   |
+|          1 | Smartphone   | Electronics | 25000.00 |              8 | Tech World          | 2026-01-01   |
+|          7 | Study Table  | Furniture   |  8500.00 |              5 | Home Tech Furniture | 2026-01-07   |
+|          6 | Office Chair | Furniture   |  6500.00 |             12 | Comfort Furnishings | 2026-01-06   |
++------------+--------------+-------------+----------+----------------+---------------------+--------------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 4. DISPLAY THE FIVE CHEAPEST PRODUCTS
+mysql> SELECT * FROM products
+    -> ORDER BY price ASC
+    -> LIMIT 5;
++------------+--------------+-------------+--------+----------------+------------------+--------------+
+| product_id | product_name | category    | price  | stock_quantity | supplier         | created_date |
++------------+--------------+-------------+--------+----------------+------------------+--------------+
+|          9 | Notebook     | Stationery  | 100.00 |             50 | Paper House      | 2026-01-09   |
+|         10 | Pen Set      | Stationery  | 250.00 |             30 | Smart Stationery | 2026-01-10   |
+|         15 | Phone Case   | Accessories | 400.00 |              0 | Tech Accessories | 2026-01-15   |
+|          2 | Mouse        | Electronics | 500.00 |             25 | Tech Supply      | 2026-01-02   |
+|         14 | T-Shirt      | Clothing    | 700.00 |             18 | Fashion House    | 2026-01-14   |
++------------+--------------+-------------+--------+----------------+------------------+--------------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 5. DISPLAY CUSTOMERS IN ALPHABETICAL ORDER
+mysql> SELECT * FROM customers
+    -> ORDER BY customer_name ASC;
++-------------+---------------+--------------------+-----------+------+-------------------+
+| customer_id | customer_name | email              | city      | age  | registration_date |
++-------------+---------------+--------------------+-----------+------+-------------------+
+|           4 | Aman          | aman@example.com   | Mumbai    |   21 | 2026-01-04        |
+|           1 | Ananya        | ananya@example.com | Bangalore |   22 | 2026-01-01        |
+|           8 | Arjun         | arjun@example.com  | Chennai   |   27 | 2026-01-08        |
+|          11 | Asha          | asha@example.com   | Bangalore |   26 | 2026-01-11        |
+|           7 | Divya         | divya@example.com  | Hyderabad |   23 | 2026-01-07        |
+|           6 | Karan         | karan@example.com  | Mysore    |   30 | 2026-01-06        |
+|           9 | Meena         | meena@example.com  | Mumbai    |   20 | 2026-01-09        |
+|          15 | Neha          | neha@example.com   | Bangalore |   24 | 2026-01-15        |
+|          13 | Pooja         | pooja@example.com  | Chennai   |   22 | 2026-01-13        |
+|           3 | Priya         | priya@example.com  | Chennai   |   28 | 2026-01-03        |
+|           2 | Rahul         | rahul@example.com  | Mysore    |   25 | 2026-01-02        |
+|          10 | Rohan         | rohan@example.com  | Pune      |   32 | 2026-01-10        |
+|          14 | Sanjay        | sanjay@example.com | Hyderabad |   31 | 2026-01-14        |
+|           5 | Sneha         | sneha@example.com  | Bangalore |   24 | 2026-01-05        |
+|          12 | Vikram        | vikram@example.com | Mysore    |   29 | 2026-01-12        |
++-------------+---------------+--------------------+-----------+------+-------------------+
+15 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 6. DISPLAY THE LATEST TEN SALES TRANSACTIONS
+mysql> SELECT * FROM sales
+    -> ORDER BY sale_date DESC, sale_id DESC
+    -> LIMIT 10;
++---------+-------------+------------+----------+--------------+--------------+------------+
+| sale_id | customer_id | product_id | quantity | total_amount | payment_mode | sale_date  |
++---------+-------------+------------+----------+--------------+--------------+------------+
+|      25 |          11 |          1 |        1 |     25000.00 | Card         | 2026-03-01 |
+|      24 |          10 |         13 |        2 |      3000.00 | UPI          | 2026-02-10 |
+|      23 |           9 |         12 |        1 |       800.00 | Cash         | 2026-02-09 |
+|      22 |           8 |          6 |        2 |     13000.00 | Card         | 2026-02-08 |
+|      21 |           7 |         10 |        5 |      1250.00 | UPI          | 2026-02-07 |
+|      20 |           6 |          9 |       20 |      2000.00 | Cash         | 2026-02-06 |
+|      19 |           5 |          4 |        1 |     45000.00 | Card         | 2026-02-05 |
+|      18 |           4 |          1 |        1 |     25000.00 | UPI          | 2026-02-04 |
+|      17 |           3 |          5 |        1 |      2500.00 | Card         | 2026-02-03 |
+|      16 |           2 |          3 |        2 |      2400.00 | Cash         | 2026-02-02 |
++---------+-------------+------------+----------+--------------+--------------+------------+
+10 rows in set (0.01 sec)
+
+mysql>
+mysql> -- 7. DISPLAY PRODUCTS SORTED BY STOCK QUANTITY
+mysql> SELECT * FROM products
+    -> ORDER BY stock_quantity ASC;
++------------+---------------+-------------+----------+----------------+---------------------+--------------+
+| product_id | product_name  | category    | price    | stock_quantity | supplier            | created_date |
++------------+---------------+-------------+----------+----------------+---------------------+--------------+
+|         15 | Phone Case    | Accessories |   400.00 |              0 | Tech Accessories    | 2026-01-15   |
+|         11 | Sofa          | Furniture   | 30000.00 |              4 | Comfort Furnishings | 2026-01-11   |
+|          7 | Study Table   | Furniture   |  8500.00 |              5 | Home Tech Furniture | 2026-01-07   |
+|          4 | Laptop        | Electronics | 45000.00 |              6 | Digital Tech        | 2026-01-04   |
+|          5 | Headphones    | Electronics |  2500.00 |              7 | Sound Tech          | 2026-01-05   |
+|          1 | Smartphone    | Electronics | 25000.00 |              8 | Tech World          | 2026-01-01   |
+|          8 | Bookshelf     | Furniture   |  4000.00 |              9 | Wood Works          | 2026-01-08   |
+|         13 | Laptop Sleeve | Accessories |  1500.00 |             11 | Tech Accessories    | 2026-01-13   |
+|          6 | Office Chair  | Furniture   |  6500.00 |             12 | Comfort Furnishings | 2026-01-06   |
+|          3 | Keyboard      | Electronics |  1200.00 |             15 | Tech World          | 2026-01-03   |
+|         14 | T-Shirt       | Clothing    |   700.00 |             18 | Fashion House       | 2026-01-14   |
+|         12 | School Bag    | Accessories |   800.00 |             20 | Bag World           | 2026-01-12   |
+|          2 | Mouse         | Electronics |   500.00 |             25 | Tech Supply         | 2026-01-02   |
+|         10 | Pen Set       | Stationery  |   250.00 |             30 | Smart Stationery    | 2026-01-10   |
+|          9 | Notebook      | Stationery  |   100.00 |             50 | Paper House         | 2026-01-09   |
++------------+---------------+-------------+----------+----------------+---------------------+--------------+
+15 rows in set (0.00 sec)
+
+mysql>
+mysql> -- END OF MODULE 5
+mysql>

@@ -1,0 +1,172 @@
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| college            |
+| college_management |
+| company            |
+| company_management |
+| companydb          |
+| information_schema |
+| mysql              |
+| performance_schema |
+| std                |
+| stud_db            |
+| studentdb          |
+| sys                |
++--------------------+
+12 rows in set (0.10 sec)
+
+mysql> -- =====================================================
+mysql> -- SQL MINI PROJECT
+mysql> -- ONLINE SHOPPING SALES & INVENTORY MANAGEMENT
+mysql> -- MODULE 1: DATABASE AND TABLE CREATION
+mysql> -- =====================================================
+mysql>
+mysql> CREATE DATABASE IF NOT EXISTS shopping_management;
+Query OK, 1 row affected (0.04 sec)
+
+mysql>
+mysql> USE shopping_management;
+Database changed
+mysql>
+mysql> -- TABLE 1: PRODUCTS
+mysql>
+mysql> CREATE TABLE IF NOT EXISTS products (
+    ->     product_id INT PRIMARY KEY,
+    ->     product_name VARCHAR(100) NOT NULL,
+    ->     category VARCHAR(50) NOT NULL,
+    ->     price DECIMAL(10,2) NOT NULL CHECK (price >= 0),
+    ->     stock_quantity INT NOT NULL DEFAULT 0 CHECK (stock_quantity >= 0),
+    ->     supplier VARCHAR(100) NOT NULL,
+    ->     created_date DATE NOT NULL DEFAULT (CURRENT_DATE)
+    -> );
+Query OK, 0 rows affected (0.08 sec)
+
+mysql>
+mysql> -- TABLE 2: CUSTOMERS
+mysql>
+mysql> CREATE TABLE IF NOT EXISTS customers (
+    ->     customer_id INT PRIMARY KEY,
+    ->     customer_name VARCHAR(100) NOT NULL,
+    ->     email VARCHAR(100) NOT NULL UNIQUE,
+    ->     city VARCHAR(50) NOT NULL,
+    ->     age INT CHECK (age >= 18),
+    ->     registration_date DATE NOT NULL
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> -- TABLE 3: SALES
+mysql>
+mysql> CREATE TABLE IF NOT EXISTS sales (
+    ->     sale_id INT PRIMARY KEY,
+    ->     customer_id INT NOT NULL,
+    ->     product_id INT NOT NULL,
+    ->     quantity INT NOT NULL CHECK (quantity > 0),
+    ->     total_amount DECIMAL(10,2) NOT NULL CHECK (total_amount >= 0),
+    ->     payment_mode VARCHAR(30) NOT NULL DEFAULT 'Cash',
+    ->     sale_date DATE NOT NULL,
+    ->     FOREIGN KEY (customer_id) REFERENCES customers(customer_id),
+    ->     FOREIGN KEY (product_id) REFERENCES products(product_id)
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql>
+mysql> -- DISPLAY ALL DATABASES
+mysql>
+mysql> SHOW DATABASES;
++---------------------+
+| Database            |
++---------------------+
+| college             |
+| college_management  |
+| company             |
+| company_management  |
+| companydb           |
+| information_schema  |
+| mysql               |
+| performance_schema  |
+| shopping_management |
+| std                 |
+| stud_db             |
+| studentdb           |
+| sys                 |
++---------------------+
+13 rows in set (0.00 sec)
+
+mysql>
+mysql> -- SELECT OUR DATABASE
+mysql>
+mysql> USE shopping_management;
+Database changed
+mysql>
+mysql> SELECT DATABASE();
++---------------------+
+| DATABASE()          |
++---------------------+
+| shopping_management |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- DISPLAY ALL TABLES
+mysql>
+mysql> SHOW TABLES;
++-------------------------------+
+| Tables_in_shopping_management |
++-------------------------------+
+| customers                     |
+| products                      |
+| sales                         |
++-------------------------------+
+3 rows in set (0.01 sec)
+
+mysql>
+mysql> -- DISPLAY TABLE STRUCTURES
+mysql>
+mysql> DESCRIBE products;
++----------------+---------------+------+-----+-----------+-------------------+
+| Field          | Type          | Null | Key | Default   | Extra             |
++----------------+---------------+------+-----+-----------+-------------------+
+| product_id     | int           | NO   | PRI | NULL      |                   |
+| product_name   | varchar(100)  | NO   |     | NULL      |                   |
+| category       | varchar(50)   | NO   |     | NULL      |                   |
+| price          | decimal(10,2) | NO   |     | NULL      |                   |
+| stock_quantity | int           | NO   |     | 0         |                   |
+| supplier       | varchar(100)  | NO   |     | NULL      |                   |
+| created_date   | date          | NO   |     | curdate() | DEFAULT_GENERATED |
++----------------+---------------+------+-----+-----------+-------------------+
+7 rows in set (0.00 sec)
+
+mysql> DESCRIBE customers;
++-------------------+--------------+------+-----+---------+-------+
+| Field             | Type         | Null | Key | Default | Extra |
++-------------------+--------------+------+-----+---------+-------+
+| customer_id       | int          | NO   | PRI | NULL    |       |
+| customer_name     | varchar(100) | NO   |     | NULL    |       |
+| email             | varchar(100) | NO   | UNI | NULL    |       |
+| city              | varchar(50)  | NO   |     | NULL    |       |
+| age               | int          | YES  |     | NULL    |       |
+| registration_date | date         | NO   |     | NULL    |       |
++-------------------+--------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> DESCRIBE sales;
++--------------+---------------+------+-----+---------+-------+
+| Field        | Type          | Null | Key | Default | Extra |
++--------------+---------------+------+-----+---------+-------+
+| sale_id      | int           | NO   | PRI | NULL    |       |
+| customer_id  | int           | NO   | MUL | NULL    |       |
+| product_id   | int           | NO   | MUL | NULL    |       |
+| quantity     | int           | NO   |     | NULL    |       |
+| total_amount | decimal(10,2) | NO   |     | NULL    |       |
+| payment_mode | varchar(30)   | NO   |     | Cash    |       |
+| sale_date    | date          | NO   |     | NULL    |       |
++--------------+---------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+mysql>
+mysql> -- END OF MODULE 1
+
+

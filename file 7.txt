@@ -1,0 +1,90 @@
+mysql> -- =====================================================
+mysql> -- MODULE 7: TABLE MODIFICATION
+mysql> -- =====================================================
+mysql>
+mysql> USE shopping_management;
+Database changed
+mysql>
+mysql> -- 1. ADD A DISCOUNT COLUMN
+mysql> ALTER TABLE products
+    -> ADD discount_percentage DECIMAL(5,2) DEFAULT 0;
+Query OK, 0 rows affected (0.05 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- 2. ADD A MOBILE NUMBER COLUMN
+mysql> ALTER TABLE customers
+    -> ADD mobile_number VARCHAR(15);
+ERROR 1060 (42S21): Duplicate column name 'mobile_number'
+mysql>
+mysql> -- 3. MODIFY THE SUPPLIER COLUMN
+mysql> ALTER TABLE products
+    -> MODIFY supplier VARCHAR(150) NOT NULL;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- 4. RENAME CREATED_DATE COLUMN
+mysql> ALTER TABLE products
+    -> CHANGE created_date product_added_date DATE NOT NULL DEFAULT (CURRENT_DATE);
+ERROR 1054 (42S22): Unknown column 'created_date' in 'products'
+mysql>
+mysql> -- 5. ADD PRODUCT STATUS
+mysql> ALTER TABLE products
+    -> ADD product_status VARCHAR(20) NOT NULL DEFAULT 'Available';
+ERROR 1060 (42S21): Duplicate column name 'product_status'
+mysql>
+mysql> -- 6. DROP THE DISCOUNT COLUMN
+mysql> ALTER TABLE products
+    -> DROP COLUMN discount_percentage;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- 7. DISPLAY MODIFIED TABLE STRUCTURES
+mysql> DESCRIBE products;
++--------------------+---------------+------+-----+-----------+-------------------+
+| Field              | Type          | Null | Key | Default   | Extra             |
++--------------------+---------------+------+-----+-----------+-------------------+
+| product_id         | int           | NO   | PRI | NULL      |                   |
+| product_name       | varchar(100)  | NO   |     | NULL      |                   |
+| category           | varchar(50)   | NO   |     | NULL      |                   |
+| price              | decimal(10,2) | NO   |     | NULL      |                   |
+| stock_quantity     | int           | NO   |     | 0         |                   |
+| supplier           | varchar(150)  | NO   |     | NULL      |                   |
+| product_added_date | date          | NO   |     | curdate() | DEFAULT_GENERATED |
+| product_status     | varchar(20)   | NO   |     | Available |                   |
++--------------------+---------------+------+-----+-----------+-------------------+
+8 rows in set (0.01 sec)
+
+mysql> DESCRIBE customers;
++-------------------+--------------+------+-----+---------+-------+
+| Field             | Type         | Null | Key | Default | Extra |
++-------------------+--------------+------+-----+---------+-------+
+| customer_id       | int          | NO   | PRI | NULL    |       |
+| customer_name     | varchar(100) | NO   |     | NULL    |       |
+| email             | varchar(100) | NO   | UNI | NULL    |       |
+| city              | varchar(50)  | NO   |     | NULL    |       |
+| age               | int          | YES  |     | NULL    |       |
+| registration_date | date         | NO   |     | NULL    |       |
+| mobile_number     | varchar(15)  | YES  |     | NULL    |       |
++-------------------+--------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+mysql> DESCRIBE sales;
++--------------+---------------+------+-----+---------+-------+
+| Field        | Type          | Null | Key | Default | Extra |
++--------------+---------------+------+-----+---------+-------+
+| sale_id      | int           | NO   | PRI | NULL    |       |
+| customer_id  | int           | NO   | MUL | NULL    |       |
+| product_id   | int           | NO   | MUL | NULL    |       |
+| quantity     | int           | NO   |     | NULL    |       |
+| total_amount | decimal(10,2) | NO   |     | NULL    |       |
+| payment_mode | varchar(30)   | NO   |     | Cash    |       |
+| sale_date    | date          | NO   |     | NULL    |       |
++--------------+---------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+mysql>
+mysql> -- END OF MODULE 7
+mysql>

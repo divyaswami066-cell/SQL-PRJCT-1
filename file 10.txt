@@ -1,0 +1,236 @@
+mysql> -- =====================================================
+mysql> -- MODULE 10: FINAL REPORTS AND BUSINESS ANALYSIS
+mysql> -- =====================================================
+mysql>
+mysql> USE shopping_management;
+Database changed
+mysql>
+mysql> -- 1. DISPLAY ALL AVAILABLE PRODUCTS
+mysql> SELECT product_id, product_name, category, price, stock_quantity
+    -> FROM products
+    -> WHERE stock_quantity > 0
+    -> ORDER BY product_name;
++------------+---------------+-------------+----------+----------------+
+| product_id | product_name  | category    | price    | stock_quantity |
++------------+---------------+-------------+----------+----------------+
+|          8 | Bookshelf     | Furniture   |  4000.00 |              9 |
+|          5 | Headphones    | Electronics |  2750.00 |              7 |
+|          3 | Keyboard      | Electronics |  1320.00 |             15 |
+|          4 | Laptop        | Electronics | 49500.00 |              6 |
+|         13 | Laptop Sleeve | Accessories |  1500.00 |             11 |
+|          2 | Mouse         | Electronics |   660.00 |             25 |
+|          9 | Notebook      | Stationery  |   100.00 |             50 |
+|          6 | Office Chair  | Furniture   |  6500.00 |             12 |
+|         10 | Pen Set       | Stationery  |   250.00 |             30 |
+|         12 | School Bag    | Accessories |   800.00 |             20 |
+|          1 | Smartphone    | Electronics | 27500.00 |             20 |
+|         11 | Sofa          | Furniture   | 30000.00 |              4 |
+|          7 | Study Table   | Furniture   |  8500.00 |              5 |
+|         14 | T-Shirt       | Clothing    |   700.00 |             18 |
++------------+---------------+-------------+----------+----------------+
+14 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 2. DISPLAY PRODUCTS THAT ARE OUT OF STOCK
+mysql> SELECT product_id, product_name, category, price
+    -> FROM products
+    -> WHERE stock_quantity = 0;
+Empty set (0.00 sec)
+
+mysql>
+mysql> -- 3. DISPLAY TOTAL SALES REVENUE
+mysql> SELECT SUM(total_amount) AS total_revenue
+    -> FROM sales;
++---------------+
+| total_revenue |
++---------------+
+|     121450.00 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 4. DISPLAY REVENUE BY PAYMENT MODE
+mysql> SELECT payment_mode,
+    ->        SUM(total_amount) AS payment_revenue
+    -> FROM sales
+    -> GROUP BY payment_mode
+    -> ORDER BY payment_revenue DESC;
++--------------+-----------------+
+| payment_mode | payment_revenue |
++--------------+-----------------+
+| Card         |        85500.00 |
+| UPI          |        30750.00 |
+| Cash         |         5200.00 |
++--------------+-----------------+
+3 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 5. DISPLAY REVENUE BY MONTH
+mysql> SELECT DATE_FORMAT(sale_date, '%Y-%m') AS sales_month,
+    ->        SUM(total_amount) AS monthly_revenue
+    -> FROM sales
+    -> GROUP BY DATE_FORMAT(sale_date, '%Y-%m')
+    -> ORDER BY sales_month;
++-------------+-----------------+
+| sales_month | monthly_revenue |
++-------------+-----------------+
+| 2026-02     |        96450.00 |
+| 2026-03     |        25000.00 |
++-------------+-----------------+
+2 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 6. FIND THE TOP 5 CUSTOMERS BY SPENDING
+mysql> SELECT customers.customer_name,
+    ->        SUM(sales.total_amount) AS total_spending
+    -> FROM customers
+    -> INNER JOIN sales
+    -> ON customers.customer_id = sales.customer_id
+    -> GROUP BY customers.customer_id, customers.customer_name
+    -> ORDER BY total_spending DESC
+    -> LIMIT 5;
++---------------+----------------+
+| customer_name | total_spending |
++---------------+----------------+
+| Sneha         |       45000.00 |
+| Asha          |       25000.00 |
+| Aman          |       25000.00 |
+| Arjun         |       13000.00 |
+| Rohan         |        3000.00 |
++---------------+----------------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 7. FIND THE TOP 5 PRODUCTS BY QUANTITY SOLD
+mysql> SELECT products.product_name,
+    ->        SUM(sales.quantity) AS quantity_sold
+    -> FROM products
+    -> INNER JOIN sales
+    -> ON products.product_id = sales.product_id
+    -> GROUP BY products.product_id, products.product_name
+    -> ORDER BY quantity_sold DESC
+    -> LIMIT 5;
++---------------+---------------+
+| product_name  | quantity_sold |
++---------------+---------------+
+| Notebook      |            20 |
+| Pen Set       |             5 |
+| Mouse         |             3 |
+| Keyboard      |             2 |
+| Laptop Sleeve |             2 |
++---------------+---------------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 8. DISPLAY SALES DETAILS WITH CUSTOMER AND PRODUCT NAMES
+mysql> SELECT sales.sale_id,
+    ->        customers.customer_name,
+    ->        products.product_name,
+    ->        sales.quantity,
+    ->        sales.total_amount,
+    ->        sales.payment_mode,
+    ->        sales.sale_date
+    -> FROM sales
+    -> INNER JOIN customers
+    -> ON sales.customer_id = customers.customer_id
+    -> INNER JOIN products
+    -> ON sales.product_id = products.product_id
+    -> ORDER BY sales.sale_date DESC;
++---------+---------------+---------------+----------+--------------+--------------+------------+
+| sale_id | customer_name | product_name  | quantity | total_amount | payment_mode | sale_date  |
++---------+---------------+---------------+----------+--------------+--------------+------------+
+|      25 | Asha          | Smartphone    |        1 |     25000.00 | Card         | 2026-03-01 |
+|      24 | Rohan         | Laptop Sleeve |        2 |      3000.00 | UPI          | 2026-02-10 |
+|      23 | Meena         | School Bag    |        1 |       800.00 | Cash         | 2026-02-09 |
+|      22 | Arjun         | Office Chair  |        2 |     13000.00 | Card         | 2026-02-08 |
+|      21 | Divya         | Pen Set       |        5 |      1250.00 | UPI          | 2026-02-07 |
+|      20 | Karan         | Notebook      |       20 |      2000.00 | Cash         | 2026-02-06 |
+|      19 | Sneha         | Laptop        |        1 |     45000.00 | Card         | 2026-02-05 |
+|      18 | Aman          | Smartphone    |        1 |     25000.00 | UPI          | 2026-02-04 |
+|      17 | Priya         | Headphones    |        1 |      2500.00 | Card         | 2026-02-03 |
+|      16 | Rahul         | Keyboard      |        2 |      2400.00 | Cash         | 2026-02-02 |
+|      15 | Ananya        | Mouse         |        3 |      1500.00 | UPI          | 2026-02-01 |
++---------+---------------+---------------+----------+--------------+--------------+------------+
+11 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 9. COUNT SALES TRANSACTIONS BY PAYMENT MODE
+mysql> SELECT payment_mode,
+    ->        COUNT(*) AS number_of_transactions
+    -> FROM sales
+    -> GROUP BY payment_mode
+    -> ORDER BY number_of_transactions DESC;
++--------------+------------------------+
+| payment_mode | number_of_transactions |
++--------------+------------------------+
+| UPI          |                      4 |
+| Card         |                      4 |
+| Cash         |                      3 |
++--------------+------------------------+
+3 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 10. DISPLAY THE COMPLETE PROJECT TABLES
+mysql> SELECT * FROM products;
++------------+---------------+-------------+----------+----------------+---------------------+--------------------+----------------+
+| product_id | product_name  | category    | price    | stock_quantity | supplier            | product_added_date | product_status |
++------------+---------------+-------------+----------+----------------+---------------------+--------------------+----------------+
+|          1 | Smartphone    | Electronics | 27500.00 |             20 | Tech World          | 2026-01-01         | Available      |
+|          2 | Mouse         | Electronics |   660.00 |             25 | Tech Supply         | 2026-01-02         | Available      |
+|          3 | Keyboard      | Electronics |  1320.00 |             15 | Tech World          | 2026-01-03         | Available      |
+|          4 | Laptop        | Electronics | 49500.00 |              6 | Digital Tech        | 2026-01-04         | Available      |
+|          5 | Headphones    | Electronics |  2750.00 |              7 | Sound Tech          | 2026-01-05         | Available      |
+|          6 | Office Chair  | Furniture   |  6500.00 |             12 | Comfort Furnishings | 2026-01-06         | Available      |
+|          7 | Study Table   | Furniture   |  8500.00 |              5 | Home Tech Furniture | 2026-01-07         | Available      |
+|          8 | Bookshelf     | Furniture   |  4000.00 |              9 | Wood Works          | 2026-01-08         | Available      |
+|          9 | Notebook      | Stationery  |   100.00 |             50 | Paper House         | 2026-01-09         | Available      |
+|         10 | Pen Set       | Stationery  |   250.00 |             30 | Smart Stationery    | 2026-01-10         | Available      |
+|         11 | Sofa          | Furniture   | 30000.00 |              4 | Comfort Furnishings | 2026-01-11         | Available      |
+|         12 | School Bag    | Accessories |   800.00 |             20 | Bag World           | 2026-01-12         | Available      |
+|         13 | Laptop Sleeve | Accessories |  1500.00 |             11 | Tech Accessories    | 2026-01-13         | Available      |
+|         14 | T-Shirt       | Clothing    |   700.00 |             18 | Fashion House       | 2026-01-14         | Available      |
++------------+---------------+-------------+----------+----------------+---------------------+--------------------+----------------+
+14 rows in set (0.00 sec)
+
+mysql> SELECT * FROM customers;
++-------------+---------------+-----------------------+-----------+------+-------------------+---------------+
+| customer_id | customer_name | email                 | city      | age  | registration_date | mobile_number |
++-------------+---------------+-----------------------+-----------+------+-------------------+---------------+
+|           1 | Ananya        | ananya@example.com    | Bangalore |   22 | 2026-01-01        | NULL          |
+|           2 | Rahul         | rahul@example.com     | Bangalore |   25 | 2026-01-02        | NULL          |
+|           3 | Priya         | priya.new@example.com | Chennai   |   28 | 2026-01-03        | NULL          |
+|           4 | Aman          | aman@example.com      | Mumbai    |   21 | 2026-01-04        | NULL          |
+|           5 | Sneha         | sneha@example.com     | Bangalore |   24 | 2026-01-05        | NULL          |
+|           6 | Karan         | karan@example.com     | Mysore    |   30 | 2026-01-06        | NULL          |
+|           7 | Divya         | divya@example.com     | Hyderabad |   23 | 2026-01-07        | NULL          |
+|           8 | Arjun         | arjun@example.com     | Chennai   |   27 | 2026-01-08        | NULL          |
+|           9 | Meena         | meena@example.com     | Mumbai    |   20 | 2026-01-09        | NULL          |
+|          10 | Rohan         | rohan@example.com     | Pune      |   32 | 2026-01-10        | NULL          |
+|          11 | Asha          | asha@example.com      | Bangalore |   26 | 2026-01-11        | NULL          |
+|          12 | Vikram        | vikram@example.com    | Mysore    |   29 | 2026-01-12        | NULL          |
+|          13 | Pooja         | pooja@example.com     | Chennai   |   22 | 2026-01-13        | NULL          |
+|          14 | Sanjay        | sanjay@example.com    | Hyderabad |   31 | 2026-01-14        | NULL          |
++-------------+---------------+-----------------------+-----------+------+-------------------+---------------+
+14 rows in set (0.00 sec)
+
+mysql> SELECT * FROM sales;
++---------+-------------+------------+----------+--------------+--------------+------------+
+| sale_id | customer_id | product_id | quantity | total_amount | payment_mode | sale_date  |
++---------+-------------+------------+----------+--------------+--------------+------------+
+|      15 |           1 |          2 |        3 |      1500.00 | UPI          | 2026-02-01 |
+|      16 |           2 |          3 |        2 |      2400.00 | Cash         | 2026-02-02 |
+|      17 |           3 |          5 |        1 |      2500.00 | Card         | 2026-02-03 |
+|      18 |           4 |          1 |        1 |     25000.00 | UPI          | 2026-02-04 |
+|      19 |           5 |          4 |        1 |     45000.00 | Card         | 2026-02-05 |
+|      20 |           6 |          9 |       20 |      2000.00 | Cash         | 2026-02-06 |
+|      21 |           7 |         10 |        5 |      1250.00 | UPI          | 2026-02-07 |
+|      22 |           8 |          6 |        2 |     13000.00 | Card         | 2026-02-08 |
+|      23 |           9 |         12 |        1 |       800.00 | Cash         | 2026-02-09 |
+|      24 |          10 |         13 |        2 |      3000.00 | UPI          | 2026-02-10 |
+|      25 |          11 |          1 |        1 |     25000.00 | Card         | 2026-03-01 |
++---------+-------------+------------+----------+--------------+--------------+------------+
+11 rows in set (0.00 sec)
+
+mysql>
+mysql> -- END OF MODULE 10
+mysql>

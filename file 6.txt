@@ -1,0 +1,196 @@
+mysql> -- =====================================================
+mysql> -- MODULE 6: UPDATING AND DELETING RECORDS
+mysql> -- =====================================================
+mysql>
+mysql> USE shopping_management;
+Database changed
+mysql>
+mysql> -- 1. UPDATE THE PRICE OF A PARTICULAR PRODUCT
+mysql> UPDATE products
+    -> SET price = 600
+    -> WHERE product_id = 2;
+Query OK, 1 row affected (0.03 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+mysql> -- VERIFY THE UPDATED PRICE
+mysql> SELECT * FROM products
+    -> WHERE product_id = 2;
++------------+--------------+-------------+--------+----------------+-------------+--------------+
+| product_id | product_name | category    | price  | stock_quantity | supplier    | created_date |
++------------+--------------+-------------+--------+----------------+-------------+--------------+
+|          2 | Mouse        | Electronics | 600.00 |             25 | Tech Supply | 2026-01-02   |
++------------+--------------+-------------+--------+----------------+-------------+--------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- 2. INCREASE THE PRICE OF ALL ELECTRONICS BY 10%
+mysql> UPDATE products
+    -> SET price = price * 1.10
+    -> WHERE category = 'Electronics';
+Query OK, 5 rows affected (0.02 sec)
+Rows matched: 5  Changed: 5  Warnings: 0
+
+mysql>
+mysql> -- VERIFY ELECTRONICS PRICES
+mysql> SELECT product_name, category, price
+    -> FROM products
+    -> WHERE category = 'Electronics';
++--------------+-------------+----------+
+| product_name | category    | price    |
++--------------+-------------+----------+
+| Smartphone   | Electronics | 27500.00 |
+| Mouse        | Electronics |   660.00 |
+| Keyboard     | Electronics |  1320.00 |
+| Laptop       | Electronics | 49500.00 |
+| Headphones   | Electronics |  2750.00 |
++--------------+-------------+----------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- 3. UPDATE THE STOCK QUANTITY OF A PRODUCT
+mysql> UPDATE products
+    -> SET stock_quantity = 20
+    -> WHERE product_id = 1;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+mysql> -- VERIFY THE STOCK
+mysql> SELECT product_name, stock_quantity
+    -> FROM products
+    -> WHERE product_id = 1;
++--------------+----------------+
+| product_name | stock_quantity |
++--------------+----------------+
+| Smartphone   |             20 |
++--------------+----------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- 4. CHANGE A CUSTOMER'S CITY
+mysql> UPDATE customers
+    -> SET city = 'Bangalore'
+    -> WHERE customer_id = 2;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+mysql> -- VERIFY THE CITY
+mysql> SELECT customer_name, city
+    -> FROM customers
+    -> WHERE customer_id = 2;
++---------------+-----------+
+| customer_name | city      |
++---------------+-----------+
+| Rahul         | Bangalore |
++---------------+-----------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- 5. UPDATE A CUSTOMER'S EMAIL ADDRESS
+mysql> UPDATE customers
+    -> SET email = 'priya.new@example.com'
+    -> WHERE customer_id = 3;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+mysql> -- VERIFY THE EMAIL
+mysql> SELECT customer_name, email
+    -> FROM customers
+    -> WHERE customer_id = 3;
++---------------+-----------------------+
+| customer_name | email                 |
++---------------+-----------------------+
+| Priya         | priya.new@example.com |
++---------------+-----------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- 6. CHANGE THE PAYMENT MODE OF A SALES TRANSACTION
+mysql> UPDATE sales
+    -> SET payment_mode = 'Card'
+    -> WHERE sale_id = 1;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+mysql> -- VERIFY THE PAYMENT MODE
+mysql> SELECT * FROM sales
+    -> WHERE sale_id = 1;
++---------+-------------+------------+----------+--------------+--------------+------------+
+| sale_id | customer_id | product_id | quantity | total_amount | payment_mode | sale_date  |
++---------+-------------+------------+----------+--------------+--------------+------------+
+|       1 |           1 |          1 |        1 |     25000.00 | Card         | 2026-01-05 |
++---------+-------------+------------+----------+--------------+--------------+------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- 7. DELETE A PARTICULAR PRODUCT RECORD
+mysql> -- FIRST CHECK WHETHER THE PRODUCT HAS SALES
+mysql> SELECT * FROM sales
+    -> WHERE product_id = 15;
+Empty set (0.00 sec)
+
+mysql>
+mysql> -- Product 15 has no associated sales in our sample data.
+mysql> -- Delete it only if the above query returns no rows.
+mysql> DELETE FROM products
+    -> WHERE product_id = 15;
+Query OK, 1 row affected (0.01 sec)
+
+mysql>
+mysql>
+mysql> -- 8. DELETE A CUSTOMER AFTER CHECKING ASSOCIATED SALES
+mysql> SELECT * FROM sales
+    -> WHERE customer_id = 15;
+Empty set (0.00 sec)
+
+mysql>
+mysql> -- Customer 15 has no associated sales in our sample data.
+mysql> -- Delete only if the above query returns no rows.
+mysql> DELETE FROM customers
+    -> WHERE customer_id = 15;
+Query OK, 1 row affected (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- 9. DELETE SALES BEFORE A SPECIFIED DATE
+mysql> -- CHECK THE RECORDS FIRST
+mysql> SELECT * FROM sales
+    -> WHERE sale_date < '2026-02-01';
++---------+-------------+------------+----------+--------------+--------------+------------+
+| sale_id | customer_id | product_id | quantity | total_amount | payment_mode | sale_date  |
++---------+-------------+------------+----------+--------------+--------------+------------+
+|       1 |           1 |          1 |        1 |     25000.00 | Card         | 2026-01-05 |
+|       2 |           2 |          2 |        2 |      1000.00 | Cash         | 2026-01-06 |
+|       3 |           3 |          3 |        1 |      1200.00 | Card         | 2026-01-07 |
+|       4 |           4 |          4 |        1 |     45000.00 | UPI          | 2026-01-08 |
+|       5 |           5 |          5 |        2 |      5000.00 | Card         | 2026-01-09 |
+|       6 |           6 |          6 |        1 |      6500.00 | Cash         | 2026-01-10 |
+|       7 |           7 |          7 |        1 |      8500.00 | UPI          | 2026-01-11 |
+|       8 |           8 |          8 |        2 |      8000.00 | Card         | 2026-01-12 |
+|       9 |           9 |          9 |       10 |      1000.00 | Cash         | 2026-01-13 |
+|      10 |          10 |         10 |        4 |      1000.00 | UPI          | 2026-01-14 |
+|      11 |          11 |         11 |        1 |     30000.00 | Card         | 2026-01-15 |
+|      12 |          12 |         12 |        2 |      1600.00 | Cash         | 2026-01-16 |
+|      13 |          13 |         13 |        1 |      1500.00 | UPI          | 2026-01-17 |
+|      14 |          14 |         14 |        3 |      2100.00 | Card         | 2026-01-18 |
++---------+-------------+------------+----------+--------------+--------------+------------+
+14 rows in set (0.00 sec)
+
+mysql>
+mysql> -- RUN THIS ONLY AFTER TAKING YOUR SALES REPORT SCREENSHOTS
+mysql> DELETE FROM sales
+    -> WHERE sale_date < '2026-02-01';
+Query OK, 14 rows affected (0.00 sec)
+
+mysql>
+mysql> -- END OF MODULE 6
